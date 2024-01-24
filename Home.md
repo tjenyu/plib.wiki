@@ -1,6 +1,9 @@
 # plib
 公開資料庫
 
+sudo teamviewer --daemon stop
+sudo teamviewer --daemon start
+
 ## 下載區
 
 | Title  | Link |
