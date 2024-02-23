@@ -21,4 +21,4 @@ sudo teamviewer --daemon start
 | Title  | Link |
 | ------------- | ------------- |
 | 問題回報區  |  [1](http://210.80.86.182/mantis/my_view_page.php) [2](https://mantis.aceraeb.com/mantis/my_view_page.php)  |
-| Content Cell  | Content Cell  |
+| 驗證  | [申報](https://ctp.tdcc.com.tw/decl/skin/decl/global/version_build.txt) [查詢註冊](https://ctp.tdcc.com.tw/inq/skin/inq/global/version_build.txt)  |
