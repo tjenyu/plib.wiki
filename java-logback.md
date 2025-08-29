@@ -9,18 +9,18 @@
 	<conversionRule conversionWord="wEx" converterClass="org.springframework.boot.logging.logback.ExtendedWhitespaceThrowableProxyConverter" />
   
   <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
-      <filter class="ch.qos.logback.classic.filter.LevelFilter">
-            <!--过滤 Error 匹配到就禁止 没有匹配到就允许-->
-            <level>ERROR</level>
-            <onMatch>DENY</onMatch>
-            <onMismatch>ACCEPT</onMismatch>
-        </filter>
-      <encoder>
-        <pattern>%clr(%d{${LOG_DATEFORMAT_PATTERN:-yyyy-MM-dd HH:mm:ss.SSS}}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p}) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}</pattern>
-      </encoder>
+	  <filter class="ch.qos.logback.classic.filter.LevelFilter">
+			<!--过滤 Error 匹配到就禁止 没有匹配到就允许-->
+			<level>ERROR</level>
+			<onMatch>DENY</onMatch>
+			<onMismatch>ACCEPT</onMismatch>
+		</filter>
+	  <encoder>
+		<pattern>%clr(%d{${LOG_DATEFORMAT_PATTERN:-yyyy-MM-dd HH:mm:ss.SSS}}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p}) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}</pattern>
+	  </encoder>
   </appender>	
 
-  <appender name="AUDIT" class="ch.qos.logback.core.rolling.RollingFileAppender">
+  <appender name="audit" class="ch.qos.logback.core.rolling.RollingFileAppender">
 		<file>${logback.logdir}/${logback.appname}.audit.log</file>
 		<append>true</append>
 		<prudent>false</prudent>
@@ -41,35 +41,38 @@
 	</appender>
   
   <appender name="fileLog" class="ch.qos.logback.core.FileAppender">
-	    <filter class="ch.qos.logback.classic.filter.LevelFilter">
-	        <level>ERROR</level>
-	        <onMatch>DENY</onMatch>
-	        <onMismatch>ACCEPT</onMismatch>
-	    </filter>
-	    <file>${logback.logdir}/${logback.logfile}.info.log</file>
-	    <encoder>
-	        <charset>UTF-8</charset>
-	        <pattern>%d [%thread] %-5level %logger{36} %line - %msg%n</pattern>
-	    </encoder>
+		<filter class="ch.qos.logback.classic.filter.LevelFilter">
+			<level>ERROR</level>
+			<onMatch>DENY</onMatch>
+			<onMismatch>ACCEPT</onMismatch>
+		</filter>
+		<file>${logback.logdir}/${logback.logfile}.info.log</file>
+		<encoder>
+			<charset>UTF-8</charset>
+			<pattern>%d [%thread] %-5level %logger{36} %line - %msg%n</pattern>
+		</encoder>
 	</appender>
 	
 	<appender name="fileErrorLog" class="ch.qos.logback.core.FileAppender">
-	    <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
-	        <level>Error</level>
-	    </filter>
-	    <file>${logback.logdir}/${logback.logfile}.error.log</file>
-	    <encoder>
-	        <charset>UTF-8</charset>
-	        <pattern>%d [%thread] %-5level %logger{36} %line - %msg%n</pattern>
-	    </encoder>
+		<filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+			<level>Error</level>
+		</filter>
+		<file>${logback.logdir}/${logback.logfile}.error.log</file>
+		<encoder>
+			<charset>UTF-8</charset>
+			<pattern>%d [%thread] %-5level %logger{36} %line - %msg%n</pattern>
+		</encoder>
 	</appender>
 
-  <logger name="com.sys" level="DEBUG" additivity="false">
+	<logger name="com.logger.sys" level="DEBUG" additivity="false">
 		<appender-ref ref="sysfileLog" />
 		<appender-ref ref="sysfileErrorLog" />
+		<springProfile name="test,dev">
+			<appender-ref ref="console"/>
+		</springProfile>
 	</logger>
-	<logger name="com.audit" level="INFO" additivity="false">
-		<appender-ref ref="AUDIT" />
+	<logger name="com.logger.audit" level="INFO" additivity="false">
+		<appender-ref ref="audit" />
 	</logger>
 
 	<root level="INFO">
