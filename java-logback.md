@@ -39,8 +39,36 @@
 
 		</rollingPolicy>
 	</appender>
+  
+  <appender name="fileLog" class="ch.qos.logback.core.FileAppender">
+	    <filter class="ch.qos.logback.classic.filter.LevelFilter">
+	        <level>ERROR</level>
+	        <onMatch>DENY</onMatch>
+	        <onMismatch>ACCEPT</onMismatch>
+	    </filter>
+	    <file>${logback.logdir}/${logback.logfile}.info.log</file>
+	    <encoder>
+	        <charset>UTF-8</charset>
+	        <pattern>%d [%thread] %-5level %logger{36} %line - %msg%n</pattern>
+	    </encoder>
+	</appender>
+	
+	<appender name="fileErrorLog" class="ch.qos.logback.core.FileAppender">
+	    <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+	        <level>Error</level>
+	    </filter>
+	    <file>${logback.logdir}/${logback.logfile}.error.log</file>
+	    <encoder>
+	        <charset>UTF-8</charset>
+	        <pattern>%d [%thread] %-5level %logger{36} %line - %msg%n</pattern>
+	    </encoder>
+	</appender>
 
-	<logger name="com.mycompany.audit" level="INFO" additivity="false">
+  <logger name="com.sys" level="DEBUG" additivity="false">
+		<appender-ref ref="sysfileLog" />
+		<appender-ref ref="sysfileErrorLog" />
+	</logger>
+	<logger name="com.audit" level="INFO" additivity="false">
 		<appender-ref ref="AUDIT" />
 	</logger>
 
