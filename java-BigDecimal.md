@@ -1,4 +1,5 @@
 # java BigDecimal
+驗證BigDecimal的整數及小數位數
 ```java
 import java.math.BigDecimal;
 public class BigDecimalValidator {
@@ -20,26 +21,5 @@ public static void main(String[] args) {
 	System.out.println(isValid); // 輸出結果: true
 	}
 }
+```
 
-```
-```java
-private boolean validateBigDecimal(BigDecimal num, int precision, int scale) {
-	if (num == null)
-		return true;
-	String value = num.toString();
-	if (value.length() == 0)
-		return true;
-	if (precision <= 0)
-		precision = 1;
-	if (scale < 0)
-		scale = 0;
-	String expression;
-	if (scale > 0)
-		expression = "\\d{0," + (precision - scale) + "}(\\.\\d{0," + scale + "})?";
-	else
-		expression = "\\d{0," + precision + "}\\.?";
-	Pattern pattern = Pattern.compile(expression);
-	Matcher matcher = pattern.matcher(value);
-	return matcher.matches();
-}
-```
