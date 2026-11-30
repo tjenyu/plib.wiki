@@ -5,7 +5,7 @@ sudo teamviewer --daemon stop
 sudo teamviewer --daemon start
 
 send to my phone
-https://api.day.app/gBKMctukNGHxZacDfRC5HY/Copy Test?copy=test
+https://api.day.app/gBKMctukNGHxZacDfRC5HY笨蛋/Copy Test?copy=test
 
 ## 下載區
 
